@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Keepsake albums</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Inter:wght@400;500;600&family=Caveat:wght@500;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fbfaf8,#141214);--ink:light-dark(#1b1719,#f1ece8);--mut:light-dark(#6a5f63,#a99fa3);--card:light-dark(#fff,#1f1b1e);--line:light-dark(#e7e1dd,#352f33);--red:light-dark(#c41e3a,#ff5a6e);--redbg:light-dark(#fbe7ea,#3a1820)}
 *{box-sizing:border-box;min-width:0}
@@ -86,6 +86,85 @@ footer{padding:24px max(5vw,16px) 40px;color:var(--mut);font-size:13px}
 @media(max-width:760px){.maker,.hero{grid-template-columns:minmax(0,1fr)}.panel{position:static}}
 @media(max-width:600px){.tb{gap:8px}.grid{grid-template-columns:repeat(auto-fill,minmax(105px,1fr))}.strip .ev{flex-basis:260px}.slide{padding:0 8px 80px}.nav{top:auto;bottom:16px}.imp{bottom:72px}}
 @media(prefers-reduced-motion:no-preference){.tile img{transition:transform .3s}.tile:hover img{transform:scale(1.04)}}
+/* ---------- photo book ---------- */
+:root{--noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .35 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.bookv{background:radial-gradient(120% 90% at 50% 45%,#3d3531 0%,#1c1715 72%);color:#f1ece8;padding-bottom:20px}
+.bookv .back{color:#f5b3bf}
+.bkbar{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;padding:18px max(5vw,16px) 4px}
+.bkt{font-size:clamp(24px,3vw,32px);margin:0}
+.bookv .btn{background:#2c2522;color:#f1ece8;border-color:#4a403c}.bookv .btn.on{border-color:#ff5a6e;background:#3a1820}
+.bookv .meta,.bookv .empty{color:#bdb1ab}
+.tools{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:flex-end;padding:12px max(5vw,16px);min-height:92px}
+.tg{display:flex;flex-direction:column;gap:6px}.tools .lbl{font-size:13px;color:#cbbfb9;margin:0;font-weight:600}
+.tools input.txt,.tools select,.tools textarea{background:#2c2522;color:#f1ece8;border:1px solid #4a403c;border-radius:8px;min-width:170px;font:15px Inter,sans-serif}
+.tools textarea{padding:8px 10px;min-height:44px;resize:vertical}
+.tools input[type=range]{width:150px;accent-color:#ff5a6e;min-height:32px}
+.sw8{display:flex;gap:6px;flex-wrap:wrap}.swc{width:30px;height:30px;border-radius:50%;border:2px solid #4a403c;cursor:pointer;padding:0}.swc.on{border-color:#fff;box-shadow:0 0 0 2px #ff5a6e}
+.stage{position:relative;display:flex;justify-content:center;align-items:center;padding:22px 64px 34px;perspective:2600px}
+.turn{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:72px;border-radius:10px;border:0;background:rgba(255,255,255,.08);color:#fff;font-size:32px;cursor:pointer;z-index:6}
+.turn.prev{left:10px}.turn.next{right:10px}.turn:disabled{opacity:.2;cursor:default}
+.book{position:relative;--pw:400px;transform-style:preserve-3d;flex:none}
+.book.open{width:calc(var(--pw)*2);height:var(--pw)}
+.book.open::before{content:"";position:absolute;inset:-2.2% -1.6%;background:var(--cv,#6e1f2c);background-image:var(--noise);border-radius:6px;box-shadow:0 34px 70px rgba(0,0,0,.6),0 10px 20px rgba(0,0,0,.4)}
+.book.closed{width:var(--pw);height:calc(var(--pw)*1.02)}
+.book.closed::after{content:"";position:absolute;top:1.5%;bottom:1.5%;right:-7px;width:7px;background:repeating-linear-gradient(90deg,#efe8dc 0 1px,#cfc5b6 1px 2px);border-radius:0 3px 3px 0}
+.slot{position:absolute;top:0;width:50%;height:100%;z-index:1}.sL{left:0}.sR{left:50%}.slot.under{z-index:3}
+.page{position:absolute;inset:0;container-type:inline-size;overflow:hidden;background:var(--noise),var(--pp,#f5efe3);--ink:#2c2523;--cn:#1b1716}
+.page.gl{box-shadow:-2px 1px 0 #e6dfd2,-4px 2px 0 #d3c9ba,-6px 3px 0 #e6dfd2,-8px 4px 0 #c9bead}
+.page.gr{box-shadow:2px 1px 0 #e6dfd2,4px 2px 0 #d3c9ba,6px 3px 0 #e6dfd2,8px 4px 0 #c9bead}
+.page::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:60}
+.page.gl::after{background:linear-gradient(to left,rgba(0,0,0,.30),rgba(0,0,0,.08) 5%,transparent 13%),linear-gradient(to right,rgba(255,255,255,.08),transparent 6%)}
+.page.gr::after{background:linear-gradient(to right,rgba(0,0,0,.30),rgba(0,0,0,.08) 5%,transparent 13%),linear-gradient(to left,rgba(0,0,0,.06),transparent 6%)}
+.page.cur{outline:2px dashed rgba(255,90,110,.55);outline-offset:-6px}
+.p-ivory{--pp:#f5efe3}.p-white{--pp:#fbfaf7}.p-kraft{--pp:#c8a57a}.p-blush{--pp:#f1dbd4}.p-sage{--pp:#dbe2d0}
+.p-black{--pp:#1f1c1b;--ink:#efe8de;--cn:#d9d1c5}
+.pno{position:absolute;bottom:1.6cqw;font:2.2cqw Inter,sans-serif;color:var(--ink);opacity:.45}.gl .pno{left:3cqw}.gr .pno{right:3cqw}
+.gutter{position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:rgba(0,0,0,.3);z-index:2}
+.it{position:absolute;touch-action:none;cursor:grab}
+.bookv.pv .it{cursor:pointer}
+.it.ph .pic{position:absolute;inset:0;overflow:hidden;background:#d9d2c7}
+.it.ph img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.miss{position:absolute;inset:0;display:grid;place-items:center;font:2cqw Inter;color:#6a5f63}
+.it.f-none .pic{box-shadow:0 .4cqw 1.2cqw rgba(0,0,0,.3)}
+.it.f-white{background:#fdfcf9;box-shadow:0 .2cqw .3cqw rgba(0,0,0,.18),0 1cqw 2.4cqw rgba(0,0,0,.2)}.it.f-white .pic{inset:1.3cqw}
+.it.f-polaroid{background:#fbfbf7;box-shadow:0 .2cqw .3cqw rgba(0,0,0,.18),0 1.2cqw 2.6cqw rgba(0,0,0,.22)}.it.f-polaroid .pic{inset:1.8cqw 1.8cqw 7cqw}
+.it.f-corners .pic,.it.f-tape .pic{box-shadow:0 .3cqw 1cqw rgba(0,0,0,.28)}
+.f-corners::after{content:"";position:absolute;inset:-.7cqw;pointer-events:none;background:linear-gradient(135deg,var(--cn) 50%,transparent 50%) top left/4.2cqw 4.2cqw no-repeat,linear-gradient(225deg,var(--cn) 50%,transparent 50%) top right/4.2cqw 4.2cqw no-repeat,linear-gradient(45deg,var(--cn) 50%,transparent 50%) bottom left/4.2cqw 4.2cqw no-repeat,linear-gradient(315deg,var(--cn) 50%,transparent 50%) bottom right/4.2cqw 4.2cqw no-repeat}
+.f-tape::after{content:"";position:absolute;top:-2.2cqw;left:50%;width:13cqw;height:4.4cqw;margin-left:-6.5cqw;background:rgba(236,218,165,.78);background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.2) 0 3px,transparent 3px 8px);transform:rotate(-3deg);box-shadow:0 .2cqw .4cqw rgba(0,0,0,.15);pointer-events:none}
+.cap{position:absolute;left:-10%;right:-10%;top:100%;margin-top:1cqw;text-align:center;font:500 2.9cqw/1.15 Caveat,cursive;color:var(--ink);pointer-events:none}
+.it.f-polaroid .cap{left:0;right:0;top:auto;bottom:0;height:7cqw;margin:0;display:flex;align-items:center;justify-content:center;color:#2c2523;font-size:3.3cqw}
+.l-warm img{filter:sepia(.28) saturate(1.2) brightness(1.03)}.l-bw img{filter:grayscale(1) contrast(1.08)}.l-faded img{filter:contrast(.84) brightness(1.08) saturate(.7)}.l-vivid img{filter:saturate(1.35) contrast(1.08)}
+.it.tx .txi{width:100%;height:100%;line-height:1.15;white-space:pre-wrap;overflow-wrap:anywhere;outline:none}
+.it.tx .txi[contenteditable=true]{cursor:text;background:rgba(255,255,255,.35);border-radius:4px}
+.it.sk svg{width:100%;height:100%;display:block;filter:drop-shadow(0 .2cqw .4cqw rgba(0,0,0,.3))}
+.k-tape{background-color:var(--c);opacity:.8;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.2) 0 3px,transparent 3px 8px);box-shadow:0 .2cqw .4cqw rgba(0,0,0,.2);clip-path:polygon(2% 0,98% 6%,100% 50%,97% 100%,1% 94%,0 50%)}
+.it.sel{outline:2px solid #ff4d6a;outline-offset:3px;z-index:40}
+.h{position:absolute;width:16px;height:16px;background:#fff;border:2px solid #ff4d6a;border-radius:50%;z-index:5}
+.h::before{content:"";position:absolute;inset:-12px}
+.h.hnw{left:-11px;top:-11px;cursor:nwse-resize}.h.hne{right:-11px;top:-11px;cursor:nesw-resize}.h.hsw{left:-11px;bottom:-11px;cursor:nesw-resize}.h.hse{right:-11px;bottom:-11px;cursor:nwse-resize}
+.h.rot{left:50%;top:-38px;margin-left:-8px;cursor:grab;background:#ff4d6a}.h.rot::after{content:"";position:absolute;left:5px;top:14px;height:20px;border-left:2px solid #ff4d6a}
+.cover{position:absolute;inset:0;background:var(--noise),linear-gradient(90deg,rgba(0,0,0,.32) 0 3.5%,rgba(255,255,255,.07) 4%,transparent 6%),var(--cv);border-radius:3px 10px 10px 3px;box-shadow:inset -2px 0 0 rgba(255,255,255,.07),0 34px 70px rgba(0,0,0,.6),0 10px 20px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;container-type:inline-size;cursor:pointer}
+.cvin{width:76%;text-align:center;display:flex;flex-direction:column;align-items:center;gap:3.5cqw}
+.cvph{width:58cqw;aspect-ratio:4/3;padding:1.3cqw;background:#f6f1e7;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2),0 .3cqw .6cqw rgba(0,0,0,.45)}.cvph img{width:100%;height:100%;object-fit:cover;display:block}
+.cvt{font:700 7.4cqw/1.1 'Playfair Display',Georgia,serif;color:#ecd9ae;text-shadow:0 -1px 0 rgba(0,0,0,.55),0 1px 0 rgba(255,255,255,.18);margin:0}
+.cvs{font:3cqw Inter,sans-serif;color:#d9c59c;margin:0;opacity:.9}
+.leaf{position:absolute;top:0;width:50%;height:100%;z-index:4;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.35,.05,.25,1)}
+.leaf.lR{left:50%;transform-origin:0 50%}.leaf.lR.go{transform:rotateY(-180deg)}
+.leaf.lL{left:0;transform-origin:100% 50%}.leaf.lL.go{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}.face.bk{transform:rotateY(180deg)}
+.pager{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;color:#cbbfb9;font-size:14px;padding:0 16px}
+.tray{padding:14px max(5vw,16px) 6px}.trk{display:flex;gap:8px;padding:4px 0 10px}
+.tt{flex:none;position:relative;width:104px;height:78px;border-radius:6px;overflow:hidden;border:2px solid transparent;padding:0;cursor:grab;background:#2c2522}
+.tt:hover{border-color:#ff5a6e}.tt img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.tt .used{position:absolute;right:4px;top:4px;background:#c41e3a;color:#fff;font-size:11px;font-weight:600;border-radius:999px;padding:0 6px}
+.bookv.pv .tray,.bookv.pv .ed{display:none}
+.bookv .ev-cta{margin-top:4px}
+#printbook{display:none}
+@media(max-width:600px){.stage{padding:16px 8px 60px}.turn{top:auto;bottom:6px;transform:none;height:44px}.tools input.txt,.tools select,.tools textarea{min-width:140px}}
+@media print{@page{size:8in 8in;margin:0}body>*{display:none!important}body>#printbook{display:block!important}
+ .pp{width:8in;height:8in;position:relative;break-after:page;overflow:hidden}
+ .pp .page,.pp .cover{position:absolute;inset:0;box-shadow:none;border-radius:0;outline:0}.pp .page::after{display:none}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -132,7 +211,7 @@ const idb={
 const stored=p=>({id:p.id,blob:p.blob,t:p.t,people:p.people,q:p.q,blurry:p.blurry,hash:p.hash,name:p.name});
 
 let photos=[],clusters=[],events=[],best=new Set();
-let st={names:{},evNames:{},albums:[],hearts:{},bestOnly:true};
+let st={names:{},evNames:{},albums:[],hearts:{},books:{},bestOnly:true};
 const save=()=>idb.set('state',st).catch(()=>{});
 
 /* ---------- grouping ---------- */
@@ -322,13 +401,14 @@ function vAlbum(id){const a=st.albums.find(x=>String(x.id)===id);
  else{const g=[];for(const p of items){const k=dayKey(p.t);let c=g[g.length-1];if(!c||c.k!==k)g.push(c={k,t:p.t,items:[]});c.items.push(p)}
   body=g.map(c=>`<section class="ch"><h2>${fmt(c.t,{weekday:'short',day:'numeric',month:'short',year:'numeric'})} <span>· ${c.items.length} photos</span></h2><div class="grid">${c.items.map(p=>tile(p,{heart:1})).join('')}</div></section>`).join('')}
  return wrap(`<a class="back" href="#albums">← Albums</a><div class="ahead"><div><h1>${esc(a.name)}</h1><p class="meta">${items.length} photos${items.length?' · '+range(items):''} · Smart album: ${esc(describe(a))}</p></div>
- <div class="row"><button class="btn pri" data-show="${a.id}" ${items.length?'':'disabled'}>Slideshow</button><button class="btn" data-del="${a.id}">Delete</button></div></div>
+ <div class="row"><a class="btn pri" href="#book-${a.id}">Open photo book</a><button class="btn" data-show="${a.id}" ${items.length?'':'disabled'}>Slideshow</button><button class="btn" data-del="${a.id}">Delete</button></div></div>
  <div class="seg" role="radiogroup" aria-label="Sort photos"><label><input type="radio" name="sort" value="time" ${sort==='time'?'checked':''}> By day</label><label><input type="radio" name="sort" value="loved" ${sort==='loved'?'checked':''}> Favourites first</label></div>${body}`)}
 
 function render(){
  const h=location.hash.slice(1)||'home',fid=document.activeElement&&document.activeElement.id;
- view.innerHTML=h==='events'?vEvents():h==='people'?vPeople():h==='create'?vCreate():h==='albums'?vAlbums():h.startsWith('album-')?vAlbum(h.slice(6)):vHome();
- const cur=h.startsWith('album-')?'albums':h==='create'?'':h;
+ view.innerHTML=h==='events'?vEvents():h==='people'?vPeople():h==='create'?vCreate():h==='albums'?vAlbums():h.startsWith('album-')?vAlbum(h.slice(6)):h.startsWith('book-')?vBook(h.slice(5)):vHome();
+ if(h.startsWith('book-'))mountBook(h.slice(5));else{B=null;bookRO.disconnect()}
+ const cur=h.startsWith('album-')||h.startsWith('book-')?'albums':h==='create'?'':h;
  document.querySelectorAll('.tabs a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href').slice(1)===cur?'page':'false'));
  if(fid){const el=document.getElementById(fid);if(el&&view.contains(el))el.focus()}
 }
@@ -377,7 +457,7 @@ document.addEventListener('click',async ev=>{
  else if(d.show){slideshow(st.albums.find(x=>String(x.id)===d.show))}
  else if(d.del){const i=st.albums.findIndex(x=>String(x.id)===d.del);const [rm]=st.albums.splice(i,1);save();go('albums');toast(`Deleted “${rm.name}”`,()=>{st.albums.splice(i,0,rm);save();render()})}
  else if(t.id==='clearAll'){modal(`<h2>Remove all photos?</h2><p class="meta">This clears every photo, face name and album from this browser. Your Google Photos library is not touched.</p><div class="row end"><button class="btn" data-close>Cancel</button><button class="btn pri" id="clearOk">Remove all</button></div>`)}
- else if(t.id==='clearOk'){photos.forEach(p=>URL.revokeObjectURL(p.url));photos=[];clusters=[];st={names:{},evNames:{},albums:[],hearts:{},bestOnly:true};await idb.clear();closeModal();derive();go('home');toast('Library cleared')}
+ else if(t.id==='clearOk'){photos.forEach(p=>URL.revokeObjectURL(p.url));photos=[];clusters=[];st={names:{},evNames:{},albums:[],hearts:{},books:{},bestOnly:true};await idb.clear();closeModal();derive();go('home');toast('Library cleared')}
  else if('close' in d)closeModal();
 });
 document.addEventListener('change',ev=>{const t=ev.target,d=t.dataset;
@@ -400,6 +480,234 @@ document.addEventListener('keydown',ev=>{
 });
 addEventListener('hashchange',()=>{render();scrollTo(0,0)});
 addEventListener('beforeunload',e=>{if(importing){e.preventDefault();e.returnValue=''}});
+
+function rng(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+/* ---------- photo book ---------- */
+const PAPERS={ivory:'#f5efe3',white:'#fbfaf7',blush:'#f1dbd4',sage:'#dbe2d0',kraft:'#c8a57a',black:'#1f1c1b'};
+const COVERS=['#6e1f2c','#1f3a5f','#2f4a3a','#3b2f2a','#a87b50','#1b1b1b','#c9b8a6'];
+const FONTS={hand:"Caveat,cursive",serif:"'Playfair Display',Georgia,serif",sans:"Outfit,Inter,sans-serif"};
+const FONTL={hand:'Handwritten',serif:'Classic',sans:'Modern'};
+const FRAMES={white:'White border',polaroid:'Polaroid',corners:'Photo corners',tape:'Taped',none:'No frame'};
+const LOOKS={normal:'Original',warm:'Warm',bw:'Black & white',faded:'Faded',vivid:'Vivid'};
+const TCOL=['','#2c2523','#c41e3a','#1f3a5f','#7a5c3e','#ffffff'];
+const SCOL=['#e9c46a','#c41e3a','#f4a6b7','#7fb3d5','#9bc49b','#1b1716','#ffffff'];
+const LAYOUTS=[
+ [[10,9,80,64]],
+ [[12,7,76,41],[12,52,76,41]],
+ [[8,8,84,50],[8,62,40,30],[52,62,40,30]],
+ [[8,8,40,40],[52,8,40,40],[8,52,40,40],[52,52,40,40]]];
+const STK={
+ tape:()=>({type:'sticker',kind:'tape',x:40,y:3,w:20,h:5,rot:-4,color:'#e9c46a'}),
+ heart:()=>({type:'sticker',kind:'heart',x:44,y:44,w:12,h:12,rot:0,color:'#c41e3a'}),
+ star:()=>({type:'sticker',kind:'star',x:44,y:44,w:12,h:12,rot:0,color:'#e0a526'})};
+const uid=()=>'i'+Math.random().toString(36).slice(2,10);
+const clampN=(v,a,b)=>Math.min(b,Math.max(a,v));
+const opts=(m,cur)=>Object.entries(m).map(([k,v])=>`<option value="${k}" ${k===cur?'selected':''}>${esc(v)}</option>`).join('');
+const photoItem=(pid,x,y,w,h)=>({type:'photo',pid,x,y,w,h,rot:0,frame:'white',look:'normal',zoom:1,px:50,py:50,caption:''});
+
+function autoPages(items){
+ const r=rng(items.length*31+7),pages=[],pattern=[3,2,4,1,3,4,2];let k=0;const days=[];
+ for(const p of items){const d=dayKey(p.t);let g=days[days.length-1];if(!g||g.k!==d)days.push(g={k:d,t:p.t,ids:[]});g.ids.push(p.id)}
+ for(const g of days){const ids=g.ids.slice();let first=true;
+  while(ids.length){const chunk=ids.splice(0,Math.min(pattern[k++%pattern.length],ids.length));
+   const its=chunk.map((pid,i)=>{const [x,y,w,h]=LAYOUTS[chunk.length-1][i];return {...photoItem(pid,x,y,w,h),id:uid(),rot:+((r()-.5)*4).toFixed(1)}});
+   if(first){its.forEach(it=>{it.y=it.y*.86+12;it.h*=.86});
+    its.unshift({id:uid(),type:'text',text:fmt(g.t,{weekday:'long',day:'numeric',month:'long',year:'numeric'}),x:8,y:2.5,w:84,h:9,size:4.4,font:'hand',color:'',align:'center',rot:0});first=false}
+   pages.push({bg:'ivory',items:its})}}
+ if(!pages.length)pages.push({bg:'ivory',items:[]});
+ if(pages.length%2)pages.push({bg:'ivory',items:[{id:uid(),type:'text',text:'The end',x:20,y:44,w:60,h:12,size:6,font:'hand',color:'',align:'center',rot:0}]});
+ return pages}
+function newBook(a){const items=albumItems(a);return {title:a.name,sub:items.length?range(items):'',cover:COVERS[0],coverPid:items[0]?items[0].id:null,pages:autoPages(items)}}
+
+let B=null,BA=null,PM=new Map(),bookFor=null,spread=0,curPage=0,selId=null,selPage=null,hist=[],redoS=[],preview=false,adjust=false,turning=false,pendSnap=null,pTimer;
+const bookRO=new ResizeObserver(()=>sizeBook());
+const nSp=()=>1+Math.ceil(B.pages.length/2);
+const selItem=()=>selPage==null?null:(B.pages[selPage]?B.pages[selPage].items.find(i=>i.id===selId):null);
+const persist=()=>{st.books[BA.id]=B;clearTimeout(pTimer);pTimer=setTimeout(save,300)};
+const pushHist=s=>{hist.push(s);if(hist.length>80)hist.shift();redoS=[]};
+function undo(){if(!hist.length)return toast('Nothing to undo');redoS.push(JSON.stringify(B));B=JSON.parse(hist.pop());afterHist()}
+function redoF(){if(!redoS.length)return;hist.push(JSON.stringify(B));B=JSON.parse(redoS.pop());afterHist()}
+function afterHist(){st.books[BA.id]=B;persist();if(spread>=nSp())spread=nSp()-1;if(!selItem())selId=null;renderBook()}
+
+function itemHTML(it,bg){
+ const sty=`left:${it.x}%;top:${it.y}%;width:${it.w}%;height:${it.h}%;transform:rotate(${it.rot||0}deg)`;
+ if(it.type==='text')return `<div class="it tx" data-id="${it.id}" style="${sty}"><div class="txi" style="font-family:${FONTS[it.font]||FONTS.hand};font-size:${it.size}cqw;text-align:${it.align};color:${it.color||'var(--ink)'}">${esc(it.text)}</div></div>`;
+ if(it.type==='sticker'){const c=it.color;const svg=it.kind==='heart'?`<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2 4.4-9.5 9-9.5 9z" fill="${c}"/></svg>`:it.kind==='star'?`<svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.2 5.8 20.9l1.6-7L2 9.2l7.1-.6z" fill="${c}"/></svg>`:'';
+  return `<div class="it sk k-${it.kind}" data-id="${it.id}" style="${sty};--c:${c}">${svg}</div>`}
+ const p=PM.get(it.pid);
+ return `<div class="it ph f-${it.frame} l-${it.look}" data-id="${it.id}" style="${sty}"><div class="pic">${p?`<img src="${p.url}" alt="${esc(photoAlt(p))}" draggable="false" style="object-position:${it.px}% ${it.py}%;transform:scale(${it.zoom});transform-origin:${it.px}% ${it.py}%">`:'<span class="miss">Photo missing</span>'}</div>${it.caption?`<div class="cap">${esc(it.caption)}</div>`:''}</div>`}
+function pageHTML(i,side){const pg=B.pages[i];if(!pg)return '';
+ return `<div class="page ${side} p-${pg.bg}${i===curPage&&!preview?' cur':''}" data-page="${i}">${pg.items.map(it=>itemHTML(it,pg.bg)).join('')}<span class="pno">${i+1}</span></div>`}
+function coverHTML(){const p=B.coverPid&&PM.get(B.coverPid);
+ return `<div class="cover" style="--cv:${B.cover}"><div class="cvin">${p?`<div class="cvph"><img src="${p.url}" alt=""></div>`:''}<h2 class="cvt">${esc(B.title)}</h2>${B.sub?`<p class="cvs">${esc(B.sub)}</p>`:''}</div></div>`}
+
+function renderBook(){const bk=$('#book');if(!bk||!B)return;
+ if(spread===0){bk.className='book closed';bk.innerHTML=coverHTML()}
+ else{bk.className='book open';const L=2*spread-2;bk.innerHTML=`<div class="slot sL">${pageHTML(L,'gl')}</div><div class="slot sR">${pageHTML(L+1,'gr')}</div><div class="gutter"></div>`}
+ $('#bkPrev').disabled=spread===0;$('#bkNext').disabled=spread>=nSp()-1;
+ $('#pgInfo').textContent=spread===0?`Cover · ${B.pages.length} pages`:`Pages ${2*spread-1}–${2*spread} of ${B.pages.length}`;
+ sizeBook();drawSel();renderTools();renderTray()}
+function sizeBook(){const s=$('#stage'),bk=$('#book');if(!s||!bk||!B)return;
+ const avail=s.clientWidth-(innerWidth<600?24:140);const W=Math.max(280,Math.min(avail,(innerHeight-270)*2,1240));
+ bk.style.setProperty('--pw',(W/2)+'px');bk.style.setProperty('--cv',B.cover)}
+function drawSel(){document.querySelectorAll('#book .it.sel').forEach(e=>{e.classList.remove('sel');e.querySelectorAll('.h').forEach(h=>h.remove())});
+ document.querySelectorAll('#book .page').forEach(p=>p.classList.toggle('cur',!preview&&+p.dataset.page===curPage));
+ if(!selId||preview)return;const el=document.querySelector(`#book .it[data-id="${selId}"]`);if(!el)return;
+ el.classList.add('sel');el.insertAdjacentHTML('beforeend','<i class="h hnw" data-h="nw"></i><i class="h hne" data-h="ne"></i><i class="h hsw" data-h="sw"></i><i class="h hse" data-h="se"></i><i class="h rot" data-h="rot" title="Rotate"></i>')}
+function refreshItem(it){const el=document.querySelector(`#book .it[data-id="${it.id}"]`);if(!el)return;el.outerHTML=itemHTML(it,B.pages[selPage].bg);drawSel()}
+function applyItem(el,it){el.style.left=it.x+'%';el.style.top=it.y+'%';el.style.width=it.w+'%';el.style.height=it.h+'%';el.style.transform=`rotate(${it.rot||0}deg)`;
+ const img=el.querySelector('img');if(img){img.style.objectPosition=`${it.px}% ${it.py}%`;img.style.transformOrigin=`${it.px}% ${it.py}%`}}
+
+function renderTools(){const t=$('#tools');if(!t)return;
+ if(preview){t.innerHTML='<p class="meta">Preview. Click the right page to turn forward, the left page to go back. Press Edit to make changes.</p>';return}
+ if(spread===0){t.innerHTML=`<div class="tg"><label class="lbl" for="cvT">Cover title</label><input class="txt" id="cvT" value="${esc(B.title)}"></div><div class="tg"><label class="lbl" for="cvS">Subtitle</label><input class="txt" id="cvS" value="${esc(B.sub)}"></div><div class="tg"><span class="lbl">Cover colour</span><div class="sw8">${COVERS.map(c=>`<button class="swc${B.cover===c?' on':''}" data-bk="cover" data-v="${c}" style="background:${c}" aria-label="Cover colour"></button>`).join('')}</div></div><p class="meta tg">Click a photo in the tray to put it on the cover.${B.coverPid?' <button class="link" data-bk="nocov">Remove cover photo</button>':''}</p>`;return}
+ const it=selItem();
+ const common=`<div class="tg"><span class="lbl">Arrange</span><div class="row"><button class="btn sm" data-bk="fwd">Forward</button><button class="btn sm" data-bk="bwd">Back</button><button class="btn sm" data-bk="dup">Duplicate</button><button class="btn sm" data-bk="del">Delete</button></div></div>`;
+ if(!it){t.innerHTML=`<div class="tg"><span class="lbl">Page ${curPage+1} paper</span><div class="sw8">${Object.entries(PAPERS).map(([k,c])=>`<button class="swc${B.pages[curPage]&&B.pages[curPage].bg===k?' on':''}" data-bk="paper" data-v="${k}" style="background:${c}" aria-label="${k} paper"></button>`).join('')}</div></div>
+  <div class="tg"><span class="lbl">Lay out page ${curPage+1}</span><div class="row">${[1,2,3,4].map(n=>`<button class="btn sm" data-bk="layout" data-v="${n}">${n} photo${n>1?'s':''}</button>`).join('')}</div></div>
+  <div class="tg"><span class="lbl">Add to page ${curPage+1}</span><div class="row"><button class="btn sm" data-bk="addText">Text</button><button class="btn sm" data-bk="addSticker" data-v="tape">Tape</button><button class="btn sm" data-bk="addSticker" data-v="heart">Heart</button><button class="btn sm" data-bk="addSticker" data-v="star">Star</button></div></div>
+  <p class="meta tg">Click anything on a page to edit it. Double-click text to type.</p>`;return}
+ if(it.type==='photo')t.innerHTML=`<div class="tg"><label class="lbl" for="fr">Frame</label><select id="fr" data-bkp="frame">${opts(FRAMES,it.frame)}</select></div><div class="tg"><label class="lbl" for="lk">Look</label><select id="lk" data-bkp="look">${opts(LOOKS,it.look)}</select></div><div class="tg"><label class="lbl" for="cpI">Caption</label><input class="txt" id="cpI" data-bkp="caption" value="${esc(it.caption)}" placeholder="Add a caption"></div><div class="tg"><label class="lbl" for="zm">Zoom</label><input type="range" id="zm" min="1" max="3" step=".05" value="${it.zoom}" data-bkp="zoom"></div><div class="tg"><span class="lbl">Crop</span><label class="sw"><input type="checkbox" id="adj" ${adjust?'checked':''}> Drag to move the picture inside its frame</label></div>${common}`;
+ else if(it.type==='text')t.innerHTML=`<div class="tg"><label class="lbl" for="txT">Text</label><textarea id="txT" data-bkp="text" rows="1">${esc(it.text)}</textarea></div><div class="tg"><label class="lbl" for="fn">Font</label><select id="fn" data-bkp="font">${opts(FONTL,it.font)}</select></div><div class="tg"><label class="lbl" for="sz">Size</label><input type="range" id="sz" min="2" max="12" step=".2" value="${it.size}" data-bkp="size"></div><div class="tg"><span class="lbl">Colour</span><div class="sw8">${TCOL.map(c=>`<button class="swc${(it.color||'')===c?' on':''}" data-bk="color" data-v="${c}" style="background:${c||'linear-gradient(135deg,#2c2523 50%,#efe8de 50%)'}" aria-label="${c?'Text colour':'Automatic colour'}"></button>`).join('')}</div></div><div class="tg"><span class="lbl">Align</span><div class="row">${['left','center','right'].map(a=>`<button class="btn sm${it.align===a?' on':''}" data-bk="align" data-v="${a}">${a[0].toUpperCase()+a.slice(1)}</button>`).join('')}</div></div>${common}`;
+ else t.innerHTML=`<div class="tg"><span class="lbl">Colour</span><div class="sw8">${SCOL.map(c=>`<button class="swc${it.color===c?' on':''}" data-bk="color" data-v="${c}" style="background:${c}" aria-label="Sticker colour"></button>`).join('')}</div></div>${common}`}
+
+function renderTray(){const t=$('#tray');if(!t)return;const used={};B.pages.forEach(pg=>pg.items.forEach(i=>{if(i.pid)used[i.pid]=(used[i.pid]||0)+1}));
+ t.innerHTML=albumItems(BA).map(p=>`<button class="tt" draggable="true" data-pid="${p.id}" aria-label="Use photo: ${esc(photoAlt(p))}"><img src="${p.url}" alt="">${used[p.id]?`<span class="used">${used[p.id]}×</span>`:''}</button>`).join('')||'<p class="empty">This album has no photos yet.</p>'}
+
+function addItem(o){if(spread===0){toast('Open the book to add things to a page');return false}
+ o.id=uid();B.pages[curPage].items.push(o);selId=o.id;selPage=curPage;return true}
+function itemOp(a){const pg=B.pages[selPage];if(!pg)return false;const i=pg.items.findIndex(x=>x.id===selId);if(i<0)return false;const it=pg.items[i];
+ if(a==='del'){pg.items.splice(i,1);selId=null}
+ else if(a==='dup'){const c={...it,id:uid(),x:it.x+3,y:it.y+3};pg.items.splice(i+1,0,c);selId=c.id}
+ else if(a==='fwd'){if(i===pg.items.length-1)return false;pg.items.splice(i,1);pg.items.splice(i+1,0,it)}
+ else if(a==='bwd'){if(i===0)return false;pg.items.splice(i,1);pg.items.splice(i-1,0,it)}
+ return true}
+function applyLayout(n){const pg=B.pages[curPage];if(!pg)return false;let ph=pg.items.filter(i=>i.type==='photo');const rest=pg.items.filter(i=>i.type!=='photo'&&i.type!=='text');
+ if(ph.length<n){const used=new Set();B.pages.forEach(p=>p.items.forEach(i=>i.pid&&used.add(i.pid)));
+  const extra=albumItems(BA).filter(p=>!used.has(p.id)).slice(0,n-ph.length);ph=ph.concat(extra.map(p=>({...photoItem(p.id,0,0,10,10),id:uid()})))}
+ ph=ph.slice(0,n);if(!ph.length){toast('No photos left in the album to place');return false}
+ const L=LAYOUTS[ph.length-1];ph.forEach((it,i)=>{const [x,y,w,h]=L[i];Object.assign(it,{x,y,w,h,rot:0})});
+ if(ph.length<n)toast(`Only ${ph.length} photo${ph.length>1?'s':''} available, so the page uses that layout`);
+ pg.items=[...ph,...pg.items.filter(i=>i.type==='text'),...rest];selId=null;return true}
+function trayPick(pid){const snap=JSON.stringify(B);
+ if(spread===0)B.coverPid=pid;
+ else{const it=selItem();if(it&&it.type==='photo'){Object.assign(it,{pid,zoom:1,px:50,py:50})}else if(!addItem({...photoItem(pid,28,30,44,33)}))return}
+ pushHist(snap);persist();renderBook()}
+
+function turn(dir){const to=spread+dir;if(!B||to<0||to>=nSp()||turning)return;selId=null;selPage=null;
+ const bk=$('#book');
+ if(reduce()||spread===0||to===0){spread=to;curPage=Math.max(0,2*spread-2);renderBook();return}
+ drawSel();const clean=h=>h.replace(/ cur(?=")/g,'');const oL=clean(bk.querySelector('.sL').innerHTML),oR=clean(bk.querySelector('.sR').innerHTML);
+ spread=to;curPage=2*spread-2;renderBook();
+ const nL=clean(bk.querySelector('.sL').innerHTML),nR=clean(bk.querySelector('.sR').innerHTML);turning=true;
+ const under=document.createElement('div');under.className='slot under '+(dir>0?'sL':'sR');under.innerHTML=dir>0?oL:oR;
+ const leaf=document.createElement('div');leaf.className='leaf '+(dir>0?'lR':'lL');
+ leaf.innerHTML=`<div class="face fr">${dir>0?oR:oL}</div><div class="face bk">${dir>0?nL:nR}</div>`;
+ bk.append(under,leaf);
+ requestAnimationFrame(()=>requestAnimationFrame(()=>leaf.classList.add('go')));
+ setTimeout(()=>{under.remove();leaf.remove();turning=false},780)}
+
+function startTextEdit(el,it){const tx=el.querySelector('.txi');if(!tx)return;const snap=JSON.stringify(B);
+ tx.contentEditable='true';tx.focus();const r=document.createRange();r.selectNodeContents(tx);const s=getSelection();s.removeAllRanges();s.addRange(r);
+ tx.addEventListener('blur',()=>{const v=tx.innerText.replace(/\n$/,'').trim()||'Text';tx.contentEditable='false';if(v!==it.text){it.text=v;pushHist(snap);persist()}renderBook()},{once:true})}
+function printBook(){let pb=$('#printbook');if(!pb){pb=document.createElement('div');pb.id='printbook';document.body.appendChild(pb)}
+ const pv=preview;preview=true;pb.innerHTML=`<div class="pp">${coverHTML()}</div>`+B.pages.map((_,i)=>`<div class="pp">${pageHTML(i,i%2?'gr':'gl')}</div>`).join('');preview=pv;
+ setTimeout(()=>{try{window.print()}catch(e){toast('Printing is not available here')}},400)}
+
+function vBook(id){const a=st.albums.find(x=>String(x.id)===id);
+ if(!a)return wrap('<p class="empty">Album not found. <a href="#albums">Back to albums</a></p>');
+ return `<section class="bookv" id="bkroot"><div class="bkbar"><div><a class="back" href="#album-${a.id}">← ${esc(a.name)}</a><h1 class="bkt">Photo book</h1></div>
+ <div class="row"><button class="btn sm" data-bk="undo">Undo</button><button class="btn sm" data-bk="redo">Redo</button><button class="btn sm" data-bk="preview" id="pvB">Preview</button><button class="btn sm" data-bk="print">Print or save as PDF</button><button class="btn sm" data-bk="rebuild">Start over</button></div></div>
+ <div class="tools" id="tools"></div>
+ <div class="stage" id="stage"><button class="turn prev" data-bk="prev" id="bkPrev" aria-label="Previous pages">‹</button><div class="book" id="book"></div><button class="turn next" data-bk="next" id="bkNext" aria-label="Next pages">›</button></div>
+ <div class="pager"><span id="pgInfo"></span><span class="ed row"><button class="btn sm" data-bk="addPages">Add 2 pages</button><button class="btn sm" data-bk="delSpread">Remove these pages</button></span></div>
+ <div class="tray"><p class="meta">Drag a photo onto a page, or click it to add. With a photo selected, click another one here to swap it.</p><div class="trk scroll" id="tray"></div></div></section>`}
+
+function mountBook(id){
+ BA=st.albums.find(x=>String(x.id)===id);if(!BA){B=null;return}
+ st.books=st.books||{};if(!st.books[BA.id]){st.books[BA.id]=newBook(BA);save()}
+ B=st.books[BA.id];PM=new Map(photos.map(p=>[p.id,p]));
+ if(bookFor!==BA.id){bookFor=BA.id;spread=0;curPage=0;hist=[];redoS=[]}
+ if(spread>=nSp())spread=nSp()-1;selId=null;selPage=null;preview=false;adjust=false;turning=false;
+ const root=$('#bkroot'),bk=$('#book');
+ root.addEventListener('click',e=>{
+  const tt=e.target.closest('.tt');if(tt){trayPick(tt.dataset.pid);return}
+  const b=e.target.closest('[data-bk]');if(!b)return;const a=b.dataset.bk,v=b.dataset.v;
+  if(a==='undo')return undo();if(a==='redo')return redoF();if(a==='prev')return turn(-1);if(a==='next')return turn(1);if(a==='print')return printBook();
+  if(a==='preview'){preview=!preview;selId=null;root.classList.toggle('pv',preview);b.textContent=preview?'Edit':'Preview';renderBook();return}
+  if(a==='rebuild'){modal(`<h2>Start the book over?</h2><p class="meta">Keepsake will lay out the album's photos again. You can undo this.</p><div class="row end"><button class="btn" data-close>Cancel</button><button class="btn pri" id="rbOk">Start over</button></div>`);
+   $('#rbOk').onclick=()=>{const s=JSON.stringify(B);const nb=newBook(BA);nb.cover=B.cover;nb.title=B.title;B=nb;pushHist(s);st.books[BA.id]=B;persist();spread=0;closeModal();renderBook()};return}
+  const snap=JSON.stringify(B),it=selItem(),pg=B.pages[curPage];let ok=true;
+  if(a==='cover')B.cover=v;else if(a==='nocov')B.coverPid=null;
+  else if(a==='paper'){if(pg)pg.bg=v;else ok=false}
+  else if(a==='layout')ok=applyLayout(+v);
+  else if(a==='addText')ok=addItem({type:'text',text:'Write something',x:20,y:44,w:60,h:12,size:5,font:'hand',color:'',align:'center',rot:0});
+  else if(a==='addSticker')ok=addItem(STK[v]());
+  else if(['fwd','bwd','dup','del'].includes(a))ok=itemOp(a);
+  else if(a==='color'){if(it)it.color=v;else ok=false}
+  else if(a==='align'){if(it)it.align=v;else ok=false}
+  else if(a==='addPages'){const at=spread===0?0:2*spread;B.pages.splice(at,0,{bg:'ivory',items:[]},{bg:'ivory',items:[]});spread=spread===0?1:spread+1;curPage=2*spread-2;toast('Added 2 blank pages')}
+  else if(a==='delSpread'){if(spread===0||B.pages.length<=2){toast('A book needs at least 2 pages');ok=false}else{B.pages.splice(2*spread-2,2);spread=Math.min(spread,nSp()-1);curPage=Math.max(0,2*spread-2);selId=null;toast('Pages removed',()=>undo())}}
+  else ok=false;
+  if(ok){pushHist(snap);persist();renderBook()}});
+ root.addEventListener('input',e=>{const t=e.target;
+  if(t.id==='cvT'||t.id==='cvS'){if(!pendSnap)pendSnap=JSON.stringify(B);B[t.id==='cvT'?'title':'sub']=t.value;if(spread===0)bk.innerHTML=coverHTML();return}
+  const k=t.dataset.bkp;if(!k||t.tagName==='SELECT')return;const it=selItem();if(!it)return;if(!pendSnap)pendSnap=JSON.stringify(B);
+  it[k]=(k==='zoom'||k==='size')?+t.value:t.value;refreshItem(it)});
+ root.addEventListener('change',e=>{const t=e.target;if(t.id==='adj'){adjust=t.checked;return}
+  const k=t.dataset.bkp;
+  if(t.tagName==='SELECT'&&k){const it=selItem();if(it){pushHist(JSON.stringify(B));it[k]=t.value;refreshItem(it);persist()}return}
+  if(pendSnap){pushHist(pendSnap);pendSnap=null;persist();if(t.id==='cvT'||t.id==='cvS')return;renderTray()}});
+ root.addEventListener('dragstart',e=>{const tt=e.target.closest('.tt');if(tt)e.dataTransfer.setData('text/plain',tt.dataset.pid)});
+ bk.addEventListener('dragover',e=>e.preventDefault());
+ bk.addEventListener('drop',e=>{e.preventDefault();const pid=e.dataTransfer.getData('text/plain');if(!pid||!PM.has(pid))return;
+  const snap=JSON.stringify(B);
+  if(spread===0)B.coverPid=pid;
+  else{const pgEl=e.target.closest('.page');if(!pgEl)return;curPage=+pgEl.dataset.page;const r=pgEl.getBoundingClientRect();
+   const x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100;addItem({...photoItem(pid,clampN(x-22,-10,90),clampN(y-16.5,-10,90),44,33)})}
+  pushHist(snap);persist();renderBook()});
+ bk.addEventListener('dblclick',e=>{if(preview)return;const el=e.target.closest('.it.tx');if(!el)return;const pi=+el.closest('.page').dataset.page;const it=B.pages[pi].items.find(x=>x.id===el.dataset.id);if(it)startTextEdit(el,it)});
+ bk.addEventListener('pointerdown',e=>{
+  if(turning)return;
+  if(preview||spread===0){if(spread===0&&!preview&&e.target.closest('.cover')){turn(1);return}
+   if(!preview)return;if(spread===0||e.target.closest('.sR'))turn(1);else if(e.target.closest('.sL'))turn(-1);return}
+  if(e.target.isContentEditable)return;
+  const pgEl=e.target.closest('.page');if(!pgEl)return;const pi=+pgEl.dataset.page;
+  const h=e.target.closest('.h'),itEl=e.target.closest('.it');
+  if(!itEl){selId=null;selPage=null;curPage=pi;drawSel();renderTools();return}
+  const it=B.pages[pi].items.find(x=>x.id===itEl.dataset.id);if(!it)return;
+  if(selId!==it.id||curPage!==pi){selId=it.id;selPage=pi;curPage=pi;drawSel();renderTools()}
+  e.preventDefault();
+  const rect=pgEl.getBoundingClientRect(),o={...it},sx=e.clientX,sy=e.clientY,snap=JSON.stringify(B);let moved=false;
+  const mode=h?h.dataset.h:(adjust&&it.type==='photo'?'pan':'move');
+  itEl.setPointerCapture(e.pointerId);
+  const mv=ev=>{const dx=(ev.clientX-sx)/rect.width*100,dy=(ev.clientY-sy)/rect.height*100;if(Math.abs(dx)+Math.abs(dy)>.2)moved=true;if(!moved)return;
+   if(mode==='move'){it.x=+clampN(o.x+dx,-o.w+6,94).toFixed(2);it.y=+clampN(o.y+dy,-o.h+6,94).toFixed(2)}
+   else if(mode==='pan'){it.px=+clampN(o.px-dx*100/o.w,0,100).toFixed(1);it.py=+clampN(o.py-dy*100/o.h,0,100).toFixed(1)}
+   else if(mode==='rot'){const cx=rect.left+(o.x+o.w/2)/100*rect.width,cy=rect.top+(o.y+o.h/2)/100*rect.height;let ang=Math.atan2(ev.clientY-cy,ev.clientX-cx)*180/Math.PI+90;if(ang>180)ang-=360;
+    it.rot=ev.shiftKey?Math.round(ang/15)*15:(Math.abs(ang)<2.5?0:Math.round(ang*2)/2)}
+   else{let {x,y,w,h:hh}=o;if(mode.includes('e'))w=o.w+dx;if(mode.includes('s'))hh=o.h+dy;if(mode.includes('w')){w=o.w-dx;x=o.x+dx}if(mode.includes('n')){hh=o.h-dy;y=o.y+dy}
+    if(ev.shiftKey&&it.type!=='text'){const ratio=o.w/o.h;if(Math.abs(w-o.w)>Math.abs(hh-o.h))hh=w/ratio;else w=hh*ratio;if(mode.includes('w'))x=o.x+o.w-w;if(mode.includes('n'))y=o.y+o.h-hh}
+    if(w<5){if(mode.includes('w'))x-=5-w;w=5}if(hh<3){if(mode.includes('n'))y-=3-hh;hh=3}
+    Object.assign(it,{x:+x.toFixed(2),y:+y.toFixed(2),w:+w.toFixed(2),h:+hh.toFixed(2)})}
+   applyItem(itEl,it)};
+  const up=()=>{itEl.removeEventListener('pointermove',mv);itEl.removeEventListener('pointerup',up);itEl.removeEventListener('pointercancel',up);if(moved){pushHist(snap);persist()}};
+  itEl.addEventListener('pointermove',mv);itEl.addEventListener('pointerup',up);itEl.addEventListener('pointercancel',up)});
+ bookRO.disconnect();bookRO.observe($('#stage'));
+ renderBook()}
+
+document.addEventListener('keydown',e=>{
+ if(!B||!$('#book')||!M.hidden||!SS.hidden)return;const tg=e.target;
+ if(tg.closest&&tg.closest('input,textarea,select')||tg.isContentEditable)return;
+ const mod=e.metaKey||e.ctrlKey,key=e.key.toLowerCase();
+ if(mod&&key==='z'){e.preventDefault();e.shiftKey?redoF():undo();return}
+ if(mod&&key==='y'){e.preventDefault();redoF();return}
+ const it=selItem();
+ if(it&&(e.key==='Delete'||e.key==='Backspace')){e.preventDefault();const s=JSON.stringify(B);itemOp('del');pushHist(s);persist();renderBook();return}
+ if(e.key==='Escape'&&selId){selId=null;drawSel();renderTools();return}
+ if(e.key.startsWith('Arrow')){e.preventDefault();
+  if(it){const s=JSON.stringify(B),d=e.shiftKey?2:.5;if(e.key==='ArrowLeft')it.x-=d;if(e.key==='ArrowRight')it.x+=d;if(e.key==='ArrowUp')it.y-=d;if(e.key==='ArrowDown')it.y+=d;pushHist(s);persist();refreshItem(it)}
+  else if(e.key==='ArrowRight')turn(1);else if(e.key==='ArrowLeft')turn(-1)}});
 
 /* ---------- start ---------- */
 (async()=>{
